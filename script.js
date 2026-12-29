@@ -521,10 +521,28 @@ document.getElementById("clearCartBtn").addEventListener("click", () => {
   showToast("Keranjang dikosongkan");
 });
 
-orderMethodSelect.addEventListener("change", () => {
+const addressLabel = document.querySelector('label[for="orderAddress"]');
+const pickupInfo = document.getElementById("pickupInfo");
+
+function syncOrderMethodUI() {
   const isDelivery = orderMethodSelect.value.includes("Antar");
-  addressGroup.hidden = !isDelivery;
-});
+  if (addressGroup) addressGroup.hidden = false;
+  if (addressLabel) {
+    addressLabel.textContent = isDelivery
+      ? "Alamat Lengkap Pengantaran *"
+      : "Alamat / Lokasi (Opsional untuk Ambil Sendiri)";
+  }
+  if (orderAddressInput) {
+    orderAddressInput.required = isDelivery;
+    orderAddressInput.placeholder = isDelivery
+      ? "Wajib diisi: nama blok / jalan & patokan rumah..."
+      : "Opsional (wajib jika memilih Antar / Delivery)...";
+  }
+  if (pickupInfo) pickupInfo.hidden = isDelivery;
+}
+
+orderMethodSelect.addEventListener("change", syncOrderMethodUI);
+syncOrderMethodUI();
 
 function openCart() {
   cartOverlay.classList.add("open");
