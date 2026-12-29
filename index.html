@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sorabi Kang Dadang — sajian sorabi tradisional khas Sunda dengan sentuhan kekinian di Perum Bumi Waringin Indah Blok A10 No. 10. Buka Sabtu–Minggu 05.30–09.30 WIB. Pesan via WhatsApp 0853-1240-7674."
+    />
+    <meta
+      name="keywords"
+      content="Sorabi Kang Dadang, sorabi Sunda, serabi Bekasi, jajanan tradisional, Bumi Waringin Indah, sarapan pagi Bekasi, sorabi oncom, sorabi telor"
+    />
+    <meta name="author" content="Sorabi Kang Dadang" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#075b35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Sorabi Kang Dadang" />
+    <meta property="og:title" content="Sorabi Kang Dadang | Cita Rasa Khas Sunda" />
+    <meta
+      property="og:description"
+      content="Sorabi hangat khas Sunda: Original, Sambal Oncom, Telor, Gula Kinca & Gorengan. Buka Sabtu–Minggu 05.30–09.30 WIB di Perum Bumi Waringin Indah Blok A10 No. 10."
+    />
+    <meta property="og:image" content="assets/sorabi-nampan.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sorabi Kang Dadang | Cita Rasa Khas Sunda" />
+    <meta
+      name="twitter:description"
+      content="Sorabi hangat khas Sunda dengan sentuhan kekinian. Dijamin ngeunah! WA: 0853-1240-7674."
+    />
+    <meta name="twitter:image" content="assets/sorabi-nampan.png" />
+    <link rel="icon" type="image/png" href="assets/LOGO SKD 6.png" />
+    <title>Sorabi Kang Dadang | Cita Rasa Khas Sunda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-wa="6285312407674">
+    <!-- Custom Cursor (aktif di desktop / pointer halus) -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+      <span class="cursor-label" id="cursorLabel"></span>
+    </div>
+
+    <div class="top-strip">
+      Cita rasa khas Sunda · Dibuat hangat dengan sepenuh hati · Buka Sabtu – Minggu 05.30 – 09.30 WIB
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <nav class="nav container" aria-label="Navigasi utama">
+        <a class="brand hover-link" href="#beranda" aria-label="Sorabi Kang Dadang - Beranda">
+          <img src="assets/LOGO SKD 6.png" alt="Logo Sorabi Kang Dadang" />
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Buka navigasi"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a class="nav-link hover-link" href="#beranda">Beranda</a>
+
+          <!-- Dropdown Tentang -->
+          <div class="nav-dropdown" data-dropdown>
+            <button
+              class="nav-link dropdown-trigger hover-link"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              Tentang <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a class="dropdown-item" href="#tentang" role="menuitem">
+                <span class="dd-icon" aria-hidden="true">♡</span>
+                <span>
+                  <b>Cerita Kami</b>
+                  <small>Asal resep keluarga Sunda</small>
+                </span>
+              </a>
+              <a class="dropdown-item" href="#keunggulan" role="menuitem">
+                <span class="dd-icon" aria-hidden="true">✦</span>
+                <span>
+                  <b>Keunggulan</b>
+                  <small>Kenapa selalu dirindukan</small>
+                </span>
+              </a>
+              <a class="dropdown-item" href="#galeri" role="menuitem">
+                <span class="dd-icon" aria-hidden="true">◎</span>
+                <span>
+                  <b>Galeri</b>
+                  <small>Intip keseruan &amp; proses</small>
+                </span>
+              </a>
+              <a class="dropdown-item" href="#ulasan" role="menuitem">
+                <span class="dd-icon" aria-hidden="true">★</span>
+                <span>
+                  <b>Ulasan Pelanggan</b>
+                  <small>Kata mereka yang sudah coba</small>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dropdown Menu -->
+          <div class="nav-dropdown" data-dropdown>
+            <button
+              class="nav-link dropdown-trigger hover-link"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              Menu <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a class="dropdown-item" href="#menu" data-filter-link="all" role="menuitem">
+                <span class="dd-icon" aria-hidden="true">♨</span>
+                <span>
+                  <b>Semua Menu</b>
+                  <small>Sorabi &amp; gorengan hangat</small>
+                </span>
+              </a>
+              <a class="dropdown-item" href="#menu" data-filter-link="sorabi" role="menuitem">
+                <span class="dd-icon" aria-hidden="true">◉</span>
+                <span>
+                  <b>Sorabi Tradisional</b>
+                  <small>Original, Oncom, Telor, Kinca</small>
+                </span>
+              </a>
+              <a class="dropdown-item" href="#menu" data-filter-link="gorengan" role="menuitem">
+                <span class="dd-icon" aria-hidden="true">☼</span>
+                <span>
+                  <b>Gorengan Hangat</b>
+                  <small>Bakwan &amp; Pisang Goreng</small>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <a class="nav-link hover-link" href="#galeri">Galeri</a>
+          <a class="nav-link hover-link" href="#ulasan">Ulasan</a>
+          <a class="nav-link hover-link" href="#kontak">Kontak</a>
+
+          <a class="nav-order magnetic" href="#menu" data-cursor="Pesan">
+            Pesan Sekarang <span>↗</span>
+          </a>
+        </div>
+      </nav>
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    </header>
+
+    <main id="beranda">
+      <section class="hero container">
+        <div class="hero-copy reveal reveal-left">
+          <div class="hero-badges">
+            <span class="eyebrow"><i></i> Hangat, tradisional, kekinian</span>
+            <div class="store-status is-checking" id="storeStatus" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Memeriksa jam buka…</span>
+            </div>
+          </div>
+          <h1>Rasa Tradisi,<br /><em>Hangat di Hati.</em></h1>
+          <p>
+            Nikmati sorabi dengan cita rasa khas Sunda. Dibuat hangat dengan pilihan topping favorit
+            yang bikin setiap gigitan jadi istimewa.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#menu" data-cursor="Lihat">
+              Lihat Menu <span>→</span>
+            </a>
+            <a class="btn btn-outline magnetic" href="#tentang">Cerita Kami</a>
+          </div>
+          <div class="hero-notes">
+            <div>
+              <span class="note-icon">♨</span>
+              <span><b>Selalu Hangat</b><small>Dibuat saat penyajian</small></span>
+            </div>
+            <div>
+              <span class="note-icon">✦</span>
+              <span><b>Cita Rasa Sunda</b><small>Rasa akrab penuh cerita</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-right">
+          <div class="hero-blob" data-parallax="0.12"></div>
+          <div class="hero-image-frame tilt-card spotlight-card" data-cursor="Sorabi">
+            <img src="assets/sorabi-nampan.png" alt="Sajian sorabi hangat khas Sunda di atas nampan bambu" />
+          </div>
+          <div class="floating-note spotlight-card">
+            <span>♡</span>
+            <div><b>Dijamin Ngeunah!</b><small>Yuk, cobain sekarang</small></div>
+          </div>
+          <span class="decor decor-one" data-parallax="-0.15" aria-hidden="true">✳</span>
+          <span class="decor decor-two" data-parallax="0.2" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <section class="trust-bar container reveal reveal-up spotlight-card" id="keunggulan">
+        <div class="trust-item">
+          <span class="trust-symbol">♨</span>
+          <div><b>Fresh &amp; Hangat</b><small>Disajikan hangat untukmu</small></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-symbol">♡</span>
+          <div><b>Resep Tradisional</b><small>Terinspirasi cita rasa Sunda</small></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-symbol">✦</span>
+          <div><b>Harga Bersahabat</b><small>Enak dinikmati bersama</small></div>
+        </div>
+      </section>
+
+      <section class="about section-pad" id="tentang">
+        <div class="container about-grid">
+          <div class="about-photo reveal reveal-left">
+            <div class="about-img-wrap tilt-card spotlight-card" data-cursor="Cerita">
+              <img
+                src="assets/sorabi-tungku.png"
+                alt="Proses memasak sorabi hangat di atas tungku tradisional"
+              />
+            </div>
+            <div class="photo-caption">
+              <span>Sejak dari dapur</span><b>Rasa yang selalu dirindukan.</b>
+            </div>
+            <span class="photo-stamp">ASLI<br />SUNDA</span>
+          </div>
+          <div class="about-copy reveal reveal-right">
+            <span class="eyebrow"><i></i> Kenalan dulu yuk!</span>
+            <h2>Ada cerita hangat<br />di setiap <em>sorabi.</em></h2>
+            <p>
+              Sorabi Kang Dadang merupakan usaha kuliner keluarga yang menghadirkan sajian tradisional
+              khas Sunda dengan cita rasa yang dekat dengan kehidupan masyarakat.
+            </p>
+            <p>
+              Dengan nuansa sederhana dan cara penyajian yang hangat, kami ingin menghadirkan
+              pengalaman menikmati sorabi yang bisa dinikmati kapan saja bersama orang tersayang.
+            </p>
+            <a class="text-link hover-link" href="#kontak">
+              Kenali kami lebih dekat <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-section section-pad" id="menu">
+        <div class="container">
+          <div class="section-heading reveal reveal-up">
+            <span class="eyebrow"><i></i> Pilihan favorit</span>
+            <h2>Menu yang bikin <em>rindu.</em></h2>
+            <p>Pilih rasa favoritmu dan nikmati kehangatannya.</p>
+          </div>
+          <div class="menu-tabs reveal reveal-up" role="tablist" aria-label="Kategori menu">
+            <button class="tab active magnetic" data-filter="all" role="tab" aria-selected="true">
+              Semua Menu
+            </button>
+            <button class="tab magnetic" data-filter="sorabi" role="tab" aria-selected="false">
+              Sorabi
+            </button>
+            <button class="tab magnetic" data-filter="gorengan" role="tab" aria-selected="false">
+              Gorengan
+            </button>
+          </div>
+
+          <div class="menu-grid" id="menuGrid">
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="sorabi"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/sorabi-polos.png" alt="Sorabi Original hangat" loading="lazy" />
+                <span class="menu-tag">Favorit</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Sorabi Original</h3>
+                  <b>Rp3.000</b>
+                </div>
+                <p>Sorabi klasik dengan rasa sederhana yang khas.</p>
+                <button
+                  class="add-btn magnetic"
+                  data-name="Sorabi Original"
+                  data-price="3000"
+                >
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="sorabi"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/menu-sorabi.webp" alt="Sorabi sambal oncom" loading="lazy" />
+                <span class="menu-tag">Khas</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Sorabi Sambal Oncom</h3>
+                  <b>Rp3.000</b>
+                </div>
+                <p>Perpaduan sorabi dengan sambal oncom gurih.</p>
+                <button
+                  class="add-btn magnetic"
+                  data-name="Sorabi Sambal Oncom"
+                  data-price="3000"
+                >
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="sorabi"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/sorabi-telor.png" alt="Sorabi Telor hangat" loading="lazy" />
+                <span class="menu-tag">Pilihan</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Sorabi Telor</h3>
+                  <b>Rp6.000</b>
+                </div>
+                <p>Sorabi dengan topping telur yang nikmat.</p>
+                <button class="add-btn magnetic" data-name="Sorabi Telor" data-price="6000">
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="sorabi"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/sorabi-telor-oncom.png" alt="Sorabi Telor ditambah sambal oncom" loading="lazy" />
+                <span class="menu-tag">Komplet</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Telor + Sambal Oncom</h3>
+                  <b>Rp6.000</b>
+                </div>
+                <p>Perpaduan topping telur dan sambal oncom.</p>
+                <button
+                  class="add-btn magnetic"
+                  data-name="Sorabi Telor + Sambal Oncom"
+                  data-price="6000"
+                >
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="sorabi"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/sorabi-polos.png" alt="Sorabi Gula Kinca manis tradisional" loading="lazy" />
+                <span class="menu-tag">Manis</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Sorabi Gula Kinca</h3>
+                  <b>Rp3.000</b>
+                </div>
+                <p>Sentuhan manis gula kinca yang menggoda.</p>
+                <button
+                  class="add-btn magnetic"
+                  data-name="Sorabi Gula Kinca"
+                  data-price="3000"
+                >
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="sorabi"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/sorabi-nampan.png" alt="Sorabi bawa topping sendiri" loading="lazy" />
+                <span class="menu-tag">Kreasimu</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Bawa Topping Sendiri</h3>
+                  <b>Rp3.000</b>
+                </div>
+                <p>Bawa topping pilihanmu untuk dinikmati bersama sorabi.</p>
+                <button
+                  class="add-btn magnetic"
+                  data-name="Sorabi Bawa Topping Sendiri"
+                  data-price="3000"
+                >
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="gorengan"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/promo-sorabi.webp" alt="Bakwan goreng hangat isi 3 pcs" loading="lazy" />
+                <span class="menu-tag">3 pcs</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Bakwan</h3>
+                  <b>Rp5.000</b>
+                </div>
+                <p>Gorengan hangat dan renyah, isi 3 pcs.</p>
+                <button class="add-btn magnetic" data-name="Bakwan (3 pcs)" data-price="5000">
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="menu-card spotlight-card tilt-card reveal reveal-up"
+              data-category="gorengan"
+              data-cursor="Pilih"
+            >
+              <div class="menu-card-image">
+                <img src="assets/pesan-sorabi.webp" alt="Pisang goreng hangat isi 3 pcs" loading="lazy" />
+                <span class="menu-tag">3 pcs</span>
+              </div>
+              <div class="menu-card-body">
+                <div class="menu-title">
+                  <h3>Pisang Goreng</h3>
+                  <b>Rp5.000</b>
+                </div>
+                <p>Pisang goreng hangat untuk teman bersantai.</p>
+                <button
+                  class="add-btn magnetic"
+                  data-name="Pisang Goreng (3 pcs)"
+                  data-price="5000"
+                >
+                  Tambah Pesanan <span>+</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="menu-footnote">
+            *Harga mengikuti daftar menu yang diberikan. Ketersediaan menu dapat dikonfirmasi saat
+            pemesanan.
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-band">
+        <div class="container feature-inner reveal reveal-up">
+          <div>
+            <span class="feature-icon">☼</span>
+            <h3>Hangat setiap gigitan</h3>
+            <p>Nikmati sorabi dalam suasana santai.</p>
+          </div>
+          <div>
+            <span class="feature-icon">❋</span>
+            <h3>Rasa khas Sunda</h3>
+            <p>Menu tradisional yang dekat di hati.</p>
+          </div>
+          <div>
+            <span class="feature-icon">♡</span>
+            <h3>Cocok berbagi</h3>
+            <p>Teman sarapan dan kumpul keluarga.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery section-pad" id="galeri">
+        <div class="container">
+          <div class="section-heading reveal reveal-up">
+            <span class="eyebrow"><i></i> Dari kami untukmu</span>
+            <h2>Intip keseruannya <em>yuk!</em></h2>
+            <p>Klik foto untuk melihat lebih besar.</p>
+          </div>
+          <div class="gallery-grid reveal reveal-up">
+            <button
+              type="button"
+              class="gallery-item gallery-tall tilt-card spotlight-card"
+              data-lightbox-index="0"
+              data-caption="Sajian sorabi hangat khas Sunda di atas nampan bambu"
+              data-cursor="Perbesar"
+              aria-label="Perbesar foto sajian sorabi di nampan bambu"
+            >
+              <img src="assets/sorabi-nampan.png" alt="Sajian sorabi di nampan bambu" loading="lazy" />
+            </button>
+            <button
+              type="button"
+              class="gallery-item tilt-card spotlight-card"
+              data-lightbox-index="1"
+              data-caption="Proses memasak sorabi hangat langsung di atas tungku tradisional"
+              data-cursor="Perbesar"
+              aria-label="Perbesar foto proses memasak sorabi di tungku"
+            >
+              <img src="assets/sorabi-tungku.png" alt="Proses memasak sorabi di tungku" loading="lazy" />
+            </button>
+            <button
+              type="button"
+              class="gallery-item tilt-card spotlight-card"
+              data-lightbox-index="2"
+              data-caption="Sorabi Telor dengan paduan sambal oncom gurih favorit pelanggan"
+              data-cursor="Perbesar"
+              aria-label="Perbesar foto Sorabi Telor + Sambal Oncom"
+            >
+              <img
+                src="assets/sorabi-telor-oncom.png"
+                alt="Sorabi Telor dengan sambal oncom"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="gallery-item tilt-card spotlight-card"
+              data-lightbox-index="3"
+              data-caption="Sorabi Telor hangat, pas untuk sarapan pagi akhir pekan"
+              data-cursor="Perbesar"
+              aria-label="Perbesar foto Sorabi Telor"
+            >
+              <img src="assets/sorabi-telor.png" alt="Sorabi Telor hangat" loading="lazy" />
+            </button>
+            <button
+              type="button"
+              class="gallery-item tilt-card spotlight-card"
+              data-lightbox-index="4"
+              data-caption="Sorabi Polos original dengan aroma tradisional yang khas"
+              data-cursor="Perbesar"
+              aria-label="Perbesar foto Sorabi Polos original"
+            >
+              <img src="assets/sorabi-polos.png" alt="Sorabi Polos original" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Ulasan & Komentar Pelanggan -->
+      <section class="reviews-section section-pad" id="ulasan">
+        <div class="container">
+          <div class="section-heading reveal reveal-up">
+            <span class="eyebrow"><i></i> Kata mereka</span>
+            <h2>Ulasan &amp; komentar <em>pelanggan.</em></h2>
+            <p>Sudah cobain Sorabi Kang Dadang? Yuk bagikan cerita dan rasa favoritmu!</p>
+          </div>
+
+          <div class="reviews-layout">
+            <form class="review-form spotlight-card reveal reveal-left" id="reviewForm">
+              <div class="review-form-head">
+                <h3>Tulis Komentar</h3>
+                <div class="rating-summary" id="ratingSummary">
+                  <span class="summary-star">★</span>
+                  <b id="avgRating">5.0</b>
+                  <small id="reviewCount">(2 ulasan)</small>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reviewName">Nama kamu</label>
+                <input
+                  type="text"
+                  id="reviewName"
+                  name="name"
+                  placeholder="Contoh: Teh Sari"
+                  maxlength="40"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Beri rating</label>
+                <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rating bintang">
+                  <button type="button" class="star-btn active" data-value="1" aria-label="1 bintang">★</button>
+                  <button type="button" class="star-btn active" data-value="2" aria-label="2 bintang">★</button>
+                  <button type="button" class="star-btn active" data-value="3" aria-label="3 bintang">★</button>
+                  <button type="button" class="star-btn active" data-value="4" aria-label="4 bintang">★</button>
+                  <button type="button" class="star-btn active" data-value="5" aria-label="5 bintang">★</button>
+                  <span class="star-caption" id="starCaption">Mantap pisan!</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reviewMenu">Menu favorit</label>
+                <select id="reviewMenu" name="menu">
+                  <option value="Sorabi Telor + Sambal Oncom">Sorabi Telor + Sambal Oncom</option>
+                  <option value="Sorabi Original">Sorabi Original</option>
+                  <option value="Sorabi Sambal Oncom">Sorabi Sambal Oncom</option>
+                  <option value="Sorabi Telor">Sorabi Telor</option>
+                  <option value="Sorabi Gula Kinca">Sorabi Gula Kinca</option>
+                  <option value="Bawa Topping Sendiri">Bawa Topping Sendiri</option>
+                  <option value="Bakwan (3 pcs)">Bakwan (3 pcs)</option>
+                  <option value="Pisang Goreng (3 pcs)">Pisang Goreng (3 pcs)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reviewText">Komentar</label>
+                <textarea
+                  id="reviewText"
+                  name="comment"
+                  rows="3"
+                  placeholder="Ceritakan pengalamanmu menikmati Sorabi Kang Dadang..."
+                  maxlength="280"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary review-submit magnetic" data-cursor="Kirim">
+                Kirim Ulasan <span>→</span>
+              </button>
+              <small class="review-note">
+                Komentar tersimpan di perangkat ini (localStorage) sebagai buku tamu website.
+              </small>
+            </form>
+
+            <div class="review-list reveal reveal-right" id="reviewList" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section section-pad" id="kontak">
+        <div class="container contact-grid">
+          <div class="contact-copy reveal reveal-left">
+            <span class="eyebrow"><i></i> Yuk, mampir!</span>
+            <h2>Sarapan hangat<br />menantimu <em>di sini.</em></h2>
+            <p>
+              Ingin bertanya atau melakukan pemesanan? Hubungi kami melalui WhatsApp atau kunjungi
+              lokasi kami.
+            </p>
+            <a
+              class="btn btn-primary magnetic"
+              href="https://wa.me/6285312407674"
+              target="_blank"
+              rel="noopener"
+              data-cursor="Chat"
+            >
+              Chat WhatsApp <span>↗</span>
+            </a>
+          </div>
+
+          <div class="contact-card spotlight-card reveal reveal-right">
+            <div class="contact-row">
+              <span class="contact-icon">⌖</span>
+              <div>
+                <small>Alamat</small>
+                <b>Perum Bumi Waringin Indah<br />Blok A10 No. 10</b>
+                <a
+                  class="hover-link"
+                  href="https://www.google.com/maps/search/?api=1&query=Perum+Bumi+Waringin+Indah+Blok+A10+No+10"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Lihat petunjuk lokasi ↗
+                </a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon">◷</span>
+              <div>
+                <small>Jam operasional</small>
+                <b>Sabtu – Minggu</b>
+                <span>05.30 – 09.30 WIB</span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon">☏</span>
+              <div>
+                <small>WhatsApp</small>
+                <b>0853-1240-7674</b>
+                <a
+                  class="hover-link"
+                  href="https://wa.me/6285312407674"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Hubungi sekarang ↗
+                </a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon">◎</span>
+              <div>
+                <small>Instagram</small>
+                <b>@sorabikangdadang</b>
+                <a
+                  class="hover-link"
+                  href="https://www.instagram.com/sorabikangkadadang/"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Kunjungi Instagram ↗
+                </a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon">f</span>
+              <div>
+                <small>Facebook</small>
+                <b>@sorabikangdadang</b>
+                <a
+                  class="hover-link"
+                  href="https://www.facebook.com/sorabikangkadadang"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Kunjungi Facebook ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peta & Akses Lokasi -->
+        <div class="container">
+          <div class="map-card spotlight-card reveal reveal-up">
+            <div class="map-card-head">
+              <div>
+                <small>LOKASI KAMI</small>
+                <h3>Perum Bumi Waringin Indah Blok A10 No. 10</h3>
+              </div>
+              <a
+                class="btn btn-outline map-link magnetic"
+                href="https://www.google.com/maps/search/?api=1&query=Perum+Bumi+Waringin+Indah+Blok+A10+No+10"
+                target="_blank"
+                rel="noopener"
+                data-cursor="Maps"
+              >
+                Buka di Google Maps <span>↗</span>
+              </a>
+            </div>
+            <div class="map-embed" id="mapEmbed">
+              <!-- Untuk menampilkan peta interaktif di sini, buka alamat di Google Maps → Bagikan → Sematkan peta → tempel kode <iframe> di dalam elemen ini -->
+              <div class="map-placeholder">
+                <p>Klik tombol <strong>Buka di Google Maps</strong> di atas untuk petunjuk arah langsung ke lokasi Sorabi Kang Dadang.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="footer-brand" href="#beranda" aria-label="Sorabi Kang Dadang">
+          <img src="assets/LOGO SKD 6.png" alt="Logo Sorabi Kang Dadang" />
+        </a>
+        <p>Cita rasa khas Sunda. <span>Dijamin ngeunah!</span></p>
+        <div class="social-links">
+          <a
+            class="hover-link"
+            href="https://www.facebook.com/sorabikangkadadang"
+            target="_blank"
+            rel="noopener"
+          >
+            Facebook
+          </a>
+          <a
+            class="hover-link"
+            href="https://www.instagram.com/sorabikangkadadang/"
+            target="_blank"
+            rel="noopener"
+          >
+            Instagram
+          </a>
+          <a
+            class="hover-link"
+            href="https://wa.me/6285312407674"
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp
+          </a>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Sorabi Kang Dadang</span>
+          <a class="hover-link" href="#beranda">Kembali ke atas ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Tombol Back to Top dengan Scroll Progress Ring -->
+    <button
+      class="back-to-top magnetic"
+      id="backToTop"
+      aria-label="Kembali ke atas"
+      title="Kembali ke atas"
+    >
+      <svg class="progress-ring" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="progress-ring-bg" cx="28" cy="28" r="24" />
+        <circle class="progress-ring-bar" id="progressRingBar" cx="28" cy="28" r="24" />
+      </svg>
+      <span class="btt-arrow" aria-hidden="true">↑</span>
+    </button>
+
+    <!-- Tombol Keranjang Melayang -->
+    <button class="cart-fab magnetic" id="cartFab" aria-label="Lihat keranjang" data-cursor="Keranjang">
+      🛒 <span id="cartCount">0</span>
+    </button>
+
+    <!-- Drawer Keranjang + Form Data Pemesanan -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-head">
+          <div>
+            <small>PESANAN KAMU</small>
+            <h2 id="cartTitle">Keranjang</h2>
+          </div>
+          <div class="cart-head-actions">
+            <button type="button" class="clear-cart-btn" id="clearCartBtn" title="Kosongkan keranjang">
+              Hapus
+            </button>
+            <button type="button" class="close-cart-btn" id="closeCart" aria-label="Tutup keranjang">
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div class="cart-scroll">
+          <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Keranjangmu masih kosong. Yuk pilih menu favorit!</p>
+          </div>
+
+          <form class="order-form" id="orderForm" novalidate>
+            <h3 class="order-form-title">Data Pemesanan</h3>
+            <div class="form-group">
+              <label for="orderName">Nama Pemesan *</label>
+              <input
+                type="text"
+                id="orderName"
+                name="orderName"
+                placeholder="Contoh: Kang Budi"
+                required
+              />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="orderMethod">Metode *</label>
+                <select id="orderMethod" name="orderMethod">
+                  <option value="Ambil Sendiri">Ambil Sendiri</option>
+                  <option value="Antar (Delivery)">Antar (Delivery)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="orderTime">Jam Ambil / Antar</label>
+                <input
+                  type="text"
+                  id="orderTime"
+                  name="orderTime"
+                  placeholder="Contoh: 07.00 WIB"
+                />
+              </div>
+            </div>
+
+            <div class="form-group" id="addressGroup" hidden>
+              <label for="orderAddress">Alamat Lengkap *</label>
+              <textarea
+                id="orderAddress"
+                name="orderAddress"
+                rows="2"
+                placeholder="Nama blok / jalan & patokan rumah..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNote">Catatan / Request Topping</label>
+              <textarea
+                id="orderNote"
+                name="orderNote"
+                rows="2"
+                placeholder="Contoh: Sambal oncom dipisah, pedas sedang..."
+              ></textarea>
+            </div>
+          </form>
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-total"><span>Total</span><b id="cartTotal">Rp0</b></div>
+          <button type="button" class="btn btn-primary checkout-btn magnetic" id="checkoutBtn">
+            Pesan via WhatsApp <span>↗</span>
+          </button>
+          <small class="cart-hint" id="cartHint">
+            Pesanan akan dikirim ke WhatsApp 0853-1240-7674 untuk konfirmasi.
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Pratinjau foto galeri"
+    >
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup foto">
+        ×
+      </button>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Foto sebelumnya"
+      >
+        ‹
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button
+        type="button"
+        class="lightbox-nav lightbox-next"
+        id="lightboxNext"
+        aria-label="Foto berikutnya"
+      >
+        ›
+      </button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Ditambahkan ke keranjang ✓</div>
+    <script src="script.js"></script>
+  </body>
+</html>
