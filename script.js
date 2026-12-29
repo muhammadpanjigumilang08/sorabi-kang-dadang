@@ -2,6 +2,11 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const isFinePointer = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
 const WA_NUMBER = document.body.dataset.wa || "6285312407674";
 
+// Tempel URL Web App Google Apps Script (/exec) di bawah ini agar pesanan
+// otomatis masuk ke file Google Sheets baru setiap hari.
+// Lihat panduan & kode siap pakai di file google-apps-script.gs
+const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxPKxb0U0tHwNXTn7kdfb4t6S1dfoHgNeW3-V8z0U9TNb_RmF9flCowYopv9jFTEw/exec";
+
 // ============================================================
 // Navigasi Mobile
 // ============================================================
@@ -141,9 +146,7 @@ function updateScrollUI() {
     parallaxEls.forEach((el) => {
       const speed = parseFloat(el.dataset.parallax || "0.1");
       const offset = scrollY * speed;
-      el.style.transform = el.classList.contains("hero-blob")
-        ? `rotate(-13deg) translateY(${offset}px)`
-        : `translateY(${offset}px)`;
+      el.style.transform = el.classList.contains("hero-blob") ? `rotate(-13deg) translateY(${offset}px)` : `translateY(${offset}px)`;
     });
   }
 }
@@ -162,8 +165,7 @@ if (backToTopBtn) {
 // ============================================================
 if (isFinePointer && !prefersReducedMotion) {
   document.querySelectorAll(".magnetic").forEach((btn) => {
-    const strength =
-      btn.classList.contains("cart-fab") || btn.classList.contains("back-to-top") ? 0.34 : 0.24;
+    const strength = btn.classList.contains("cart-fab") || btn.classList.contains("back-to-top") ? 0.34 : 0.24;
 
     btn.addEventListener("mousemove", (e) => {
       const rect = btn.getBoundingClientRect();
@@ -297,7 +299,7 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
 );
 
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
@@ -356,9 +358,7 @@ function updateStoreStatus() {
     }
 
     if (checkoutBtn) {
-      checkoutBtn.innerHTML = isStoreOpen
-        ? "Pesan via WhatsApp <span>↗</span>"
-        : "Pre-Order via WhatsApp <span>↗</span>";
+      checkoutBtn.innerHTML = isStoreOpen ? "Pesan via WhatsApp <span>↗</span>" : "Pre-Order via WhatsApp <span>↗</span>";
     }
   } catch (err) {
     if (storeStatusEl) {
@@ -415,12 +415,7 @@ function safeSetStorage(key, value) {
 }
 
 function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 // ============================================================
@@ -468,8 +463,7 @@ function renderCart() {
   cartTotal.textContent = rupiah(total);
 
   if (!entries.length) {
-    cartItems.innerHTML =
-      '<p class="empty-cart">Keranjangmu masih kosong. Yuk pilih menu favorit!</p>';
+    cartItems.innerHTML = '<p class="empty-cart">Keranjangmu masih kosong. Yuk pilih menu favorit!</p>';
     return;
   }
 
@@ -483,7 +477,7 @@ function renderCart() {
         <span>${item.qty}</span>
         <button type="button" aria-label="Tambah ${escapeHtml(name)}" data-action="plus" data-name="${escapeHtml(name)}">+</button>
       </div>
-    </div>`
+    </div>`,
     )
     .join("");
 }
@@ -528,15 +522,11 @@ function syncOrderMethodUI() {
   const isDelivery = orderMethodSelect.value.includes("Antar");
   if (addressGroup) addressGroup.hidden = false;
   if (addressLabel) {
-    addressLabel.textContent = isDelivery
-      ? "Alamat Lengkap Pengantaran *"
-      : "Alamat / Lokasi (Opsional untuk Ambil Sendiri)";
+    addressLabel.textContent = isDelivery ? "Alamat Lengkap Pengantaran *" : "Alamat / Lokasi (Opsional untuk Ambil Sendiri)";
   }
   if (orderAddressInput) {
     orderAddressInput.required = isDelivery;
-    orderAddressInput.placeholder = isDelivery
-      ? "Wajib diisi: nama blok / jalan & patokan rumah..."
-      : "Opsional (wajib jika memilih Antar / Delivery)...";
+    orderAddressInput.placeholder = isDelivery ? "Wajib diisi: nama blok / jalan & patokan rumah..." : "Opsional (wajib jika memilih Antar / Delivery)...";
   }
   if (pickupInfo) pickupInfo.hidden = isDelivery;
 }
@@ -588,24 +578,39 @@ checkoutBtn.addEventListener("click", () => {
     return;
   }
 
-  const lines = entries.map(
-    ([itemName, item]) => `• ${itemName} x${item.qty} = ${rupiah(item.price * item.qty)}`
-  );
+  const lines = entries.map(([itemName, item]) => `• ${itemName} x${item.qty} = ${rupiah(item.price * item.qty)}`);
   const total = entries.reduce((sum, [, item]) => sum + item.price * item.qty, 0);
   const orderType = isStoreOpen ? "PESANAN" : "PRE-ORDER";
 
-  const messageParts = [
-    `Halo Sorabi Kang Dadang, saya ingin *${orderType}*:*`,
-    "",
-    ...lines,
-    "",
-    `*Total: ${rupiah(total)}*`,
-    "",
-    `Nama: ${name}`,
-    `Metode: ${method}`,
-  ];
+  // Kirim otomatis ke Google Sheets harian jika SHEET_WEBAPP_URL sudah diisi
+  if (SHEET_WEBAPP_URL && SHEET_WEBAPP_URL.trim().startsWith("http")) {
+    const orderPayload = {
+      tipePesanan: orderType,
+      nama: name,
+      metode: method,
+      alamat: address || (isDelivery ? "" : "Ambil di lokasi"),
+      jamAmbilAntar: time || "-",
+      detailPesanan: entries.map(([itemName, item]) => `${itemName} x${item.qty}`).join(", "),
+      total,
+      catatan: note || "-",
+    };
 
-  if (isDelivery && address) messageParts.push(`Alamat: ${address}`);
+    try {
+      fetch(SHEET_WEBAPP_URL.trim(), {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(orderPayload),
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      // Tetap lanjutkan checkout ke WhatsApp meski pengiriman sheet gagal
+    }
+  }
+
+  const messageParts = [`Halo Sorabi Kang Dadang, saya ingin *${orderType}*:`, "", ...lines, "", `*Total: ${rupiah(total)}*`, "", `Nama: ${name}`, `Metode: ${method}`];
+
+  if (address) messageParts.push(`Alamat: ${address}`);
   if (time) messageParts.push(`Jam Ambil/Antar: ${time}`);
   if (note) messageParts.push(`Catatan: ${note}`);
   messageParts.push("", "Mohon konfirmasi pesanan saya. Terima kasih!");
@@ -624,8 +629,7 @@ const defaultReviews = [
     name: "Kang Rian",
     rating: 5,
     menu: "Sorabi Telor + Sambal Oncom",
-    comment:
-      "Sorabinya lembut, wangi khas Sunda, dan sambal oncomnya gurih pas banget buat sarapan pagi akhir pekan!",
+    comment: "Sorabinya lembut, wangi khas Sunda, dan sambal oncomnya gurih pas banget buat sarapan pagi akhir pekan!",
     date: "Contoh Ulasan",
     isSample: true,
   },
@@ -634,8 +638,7 @@ const defaultReviews = [
     name: "Teh Nina",
     rating: 5,
     menu: "Sorabi Gula Kinca",
-    comment:
-      "Manis gula kincanya nggak bikin enek, apalagi dimakan selagi hangat bareng keluarga. Dijamin ngeunah!",
+    comment: "Manis gula kincanya nggak bikin enek, apalagi dimakan selagi hangat bareng keluarga. Dijamin ngeunah!",
     date: "Contoh Ulasan",
     isSample: true,
   },
@@ -678,17 +681,13 @@ function renderReviews() {
   if (!reviewList) return;
 
   const totalCount = reviews.length;
-  const avg =
-    totalCount > 0
-      ? (reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / totalCount).toFixed(1)
-      : "0.0";
+  const avg = totalCount > 0 ? (reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / totalCount).toFixed(1) : "0.0";
 
   if (avgRatingEl) avgRatingEl.textContent = avg;
   if (reviewCountEl) reviewCountEl.textContent = `(${totalCount} ulasan)`;
 
   if (!totalCount) {
-    reviewList.innerHTML =
-      '<div class="review-card"><p>Belum ada ulasan. Jadilah yang pertama memberikan komentar!</p></div>';
+    reviewList.innerHTML = '<div class="review-card"><p>Belum ada ulasan. Jadilah yang pertama memberikan komentar!</p></div>';
     return;
   }
 
